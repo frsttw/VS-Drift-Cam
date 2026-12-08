@@ -8,6 +8,7 @@ Live camera controls for Assetto Corsa, with a red and black interface and persi
 
 - Adjust camera height and distance while driving.
 - Set pitch, yaw and horizon roll independently.
+- Adjust acceleration and braking movement with **G-force strength** (zero disables it).
 - Tune base field of view and speed-dependent FOV boost.
 - Save automatically and restore defaults with one click.
 - Keep the drift camera's existing movement and velocity tracking.
@@ -30,7 +31,7 @@ DriftyCam is a separate dependency. This repository does not distribute its sour
 
 Use your actual game folder. The installer never downloads or runs third-party software.
 
-4. In Content Manager, enable **Settings → Custom Shaders Patch → Chaser Camera → Active** and select **DriftyCam**. If you use an alternative script for the second camera, select DriftyCam there too.
+4. In Content Manager, enable **Settings  >  Custom Shaders Patch  >  Chaser Camera  >  Active** and select **DriftyCam**. If you use an alternative script for the second camera, select DriftyCam there too.
 5. Restart the driving session and open **VS Drift Cam** from the in-game apps sidebar.
 
 Height and distance are offsets from the existing chase camera settings. Rotation changes the viewing direction; yaw does not orbit the camera position. Settings are saved under `Documents/Assetto Corsa/cfg/drift_camera_controls.txt`.
@@ -41,7 +42,7 @@ Close the game, restore the `camera.lua.before-vs-drift-cam-*` backup as `camera
 
 ## Compatibility
 
-The installer checks expected source markers before patching. Modified DriftyCam versions may require adaptation. Back up your installation before upgrading CSP or camera scripts. The interface controls the external DriftyCam camera only.
+The installer checks expected source markers before patching. Existing VS Drift Cam v2 installations can be upgraded with the same installer. Modified DriftyCam versions may require adaptation. Back up your installation before upgrading CSP or camera scripts. The interface controls the external DriftyCam camera only.
 
 ## Credits
 

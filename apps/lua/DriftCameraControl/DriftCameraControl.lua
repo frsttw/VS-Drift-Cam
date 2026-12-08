@@ -1,5 +1,5 @@
 local cameraControls = ac.connect{
-  ac.StructItem.key('VSDriftCam_v2'),
+  ac.StructItem.key('VSDriftCam_v3'),
   ready = ac.StructItem.boolean(),
   height = ac.StructItem.double(),
   distance = ac.StructItem.double(),
@@ -7,7 +7,8 @@ local cameraControls = ac.connect{
   speedFov = ac.StructItem.double(),
   pitch = ac.StructItem.double(),
   yaw = ac.StructItem.double(),
-  roll = ac.StructItem.double()
+  roll = ac.StructItem.double(),
+  gforce = ac.StructItem.double()
 }
 local settingsPath = ac.getFolder(ac.FolderID.ACDocuments) .. '/cfg/drift_camera_controls.txt'
 local function loadCameraControls()
@@ -21,14 +22,15 @@ local function loadCameraControls()
   cameraControls.pitch = math.clamp(values[5] or 0, -40, 40)
   cameraControls.yaw = math.clamp(values[6] or 0, -90, 90)
   cameraControls.roll = math.clamp(values[7] or 0, -45, 45)
+  cameraControls.gforce = math.clamp(values[8] or 0.2, 0, 1)
   cameraControls.ready = true
 end
 loadCameraControls()
 
 local saveDelay = -1
-local defaults = {height=0, distance=0, fov=55, speedFov=35, pitch=0, yaw=0, roll=0}
+local defaults = {height=0, distance=0, fov=55, speedFov=35, pitch=0, yaw=0, roll=0, gforce=0.2}
 local function saveSettings()
-  io.save(settingsPath, string.format('%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f', cameraControls.height, cameraControls.distance, cameraControls.fov, cameraControls.speedFov, cameraControls.pitch, cameraControls.yaw, cameraControls.roll))
+  io.save(settingsPath, string.format('%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f', cameraControls.height, cameraControls.distance, cameraControls.fov, cameraControls.speedFov, cameraControls.pitch, cameraControls.yaw, cameraControls.roll, cameraControls.gforce))
 end
 local function control(label, key, low, high, format)
   ui.text(label)
@@ -48,7 +50,7 @@ function script.windowMain()
   ui.setCursor(vec2(350,54))
   ui.text('VS DRIFT CAM')
   ui.setCursor(vec2(350,82))
-  ui.text('LIVE CAMERA CONTROL / v2.0')
+  ui.text('LIVE CAMERA CONTROL / v2.1')
   ui.setCursor(vec2(350,120))
   ui.childWindow('controls', vec2(440,360), false, function()
     ui.text('POSITION')
@@ -59,6 +61,9 @@ function script.windowMain()
     control('Pitch / Up - Down', 'pitch', -40, 40, '%.1f deg')
     control('Yaw / Left - Right', 'yaw', -90, 90, '%.1f deg')
     control('Roll / Horizon tilt', 'roll', -45, 45, '%.1f deg')
+    ui.separator()
+    ui.text('MOTION')
+    control('G-force strength (0 = off)', 'gforce', 0, 1, '%.2f')
     ui.separator()
     ui.text('LENS')
     control('Field of view', 'fov', 30, 100, '%.0f deg')
