@@ -1,0 +1,34 @@
+[
+  [
+    "local height = cameraParameters.height",
+    "local height = cameraParameters.height + cameraControls.height"
+  ],
+  [
+    "local pitchAngle = -cameraParameters.pitch",
+    "local pitchAngle = -cameraParameters.pitch + cameraControls.pitch"
+  ],
+  [
+    "local gForce = ac.getCarGForces()",
+    "local gForce = ac.getCarGForces() * cameraControls.gforce"
+  ],
+  [
+    "local distance = cameraParameters.distance + (wheelbase)",
+    "local distance = math.max(1.5, cameraParameters.distance + wheelbase + cameraControls.distance)"
+  ],
+  [
+    "local fovAdd = (OPT_dynamicFOV and (30*math.sin(math.atan((carSpeedSmooth.val)/50))) or 0)",
+    "local fovAdd = cameraControls.speedFov * math.sin(math.atan(carSpeedSmooth.val / 50))"
+  ],
+  [
+    "  ac.Camera.direction = cameraDir",
+    "  cameraDir:rotate(quat.fromAngleAxis(math.radians(cameraControls.yaw), vec3(0, 1, 0)))\n  ac.Camera.direction = cameraDir"
+  ],
+  [
+    "  ac.Camera.up = whatsUp",
+    "  whatsUp:rotate(quat.fromAngleAxis(math.radians(cameraControls.roll), cameraDir))\n  ac.Camera.up = whatsUp"
+  ],
+  [
+    "ac.Camera.fov = OPT_baseFOV + fovAdd",
+    "ac.Camera.fov = math.clamp(cameraControls.fov + fovAdd, 30, 135)"
+  ]
+]
